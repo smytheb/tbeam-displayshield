@@ -1,0 +1,16 @@
+diff --git a/src/graphics/Screen.cpp b/src/graphics/Screen.cpp
+index 0fc34dd..da5e70d 100644
+--- a/src/graphics/Screen.cpp
++++ b/src/graphics/Screen.cpp
+@@ -743,6 +743,11 @@ void Screen::setup()
+         dispdev->flipScreenVertically();
+ #endif
+     }
++#if defined(USE_ST7796)
++    else {
++        static_cast<ST7796Spi *>(dispdev)->rotate180();
++    }
++#endif
+ #endif
+ 
+     // Generate device ID from MAC address

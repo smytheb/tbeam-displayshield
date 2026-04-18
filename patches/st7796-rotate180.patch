@@ -1,0 +1,15 @@
+--- a/src/ST7796Spi.h
++++ b/src/ST7796Spi.h
+@@ -265,6 +265,13 @@
+ 	delay(10);
+   }
+ 
++ virtual void rotate180() {
++	_MADCTL = ST77XX_MADCTL_RGB|ST77XX_MADCTL_MV;
++	sendCommand(ST77XX_MADCTL);
++	WriteData(_MADCTL);
++	delay(10);
++  }
++
+   void setRGB(uint16_t c)
+   {
